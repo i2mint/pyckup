@@ -2,7 +2,7 @@
 
 # About this build
 
-This documentation was built on **2026-12-08 10:36 UTC** from commit <a href="https://github.com/i2mint/pyckup/commit/4a31022a13d07d6233e6b49cc1b83515db6b6106"><code>4a31022</code></a> on branch <code>master</code>, for **pyckup 0.1.4** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-08 10:47 UTC** from commit <a href="https://github.com/i2mint/pyckup/commit/0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a"><code>0a5f6a6</code></a> on branch <code>master</code>, for **pyckup 0.1.5** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -11,7 +11,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/pyckup/commit/4a31022a13d07d6233e6b49cc1b83515db6b6106"><code>4a31022a13d07d6233e6b49cc1b83515db6b6106</code></a> |
+| Commit              | <a href="https://github.com/i2mint/pyckup/commit/0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a"><code>0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -22,9 +22,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/pyckup</code>                                                                 |
-| Run          | <a href="https://github.com/i2mint/pyckup/actions/runs/48041157512">48041157512</a>        |
+| Run          | <a href="https://github.com/i2mint/pyckup/actions/runs/48042989826">48042989826</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>4a31022a13d07d6233e6b49cc1b83515db6b6106</code> (in the history of the built commit) |
+| Event commit | <code>0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -49,13 +49,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/pyckup/0.1.4/">0.1.4</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/pyckup/0.1.5/">0.1.5</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/pyckup && cd pyckup
-git checkout 4a31022a13d07d6233e6b49cc1b83515db6b6106
+git checkout 0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

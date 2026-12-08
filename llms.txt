@@ -5,14 +5,14 @@
 
 ## Pages
 
-- [pyckup](index.html.md): Tools to provide easy access to prepared data to data scientists that can’t
+- [pyckup](index.html.md): Get the contents of a url or a file path with one function, &#96;grab&#96;: the protocol (the part left of &#96;...
 - [API reference](api.html.md): | &#96;pyckup&#96;   | Grab data from various protocols.   |
 - [pyckup](_autosummary/pyckup.html.md): Grab data from various protocols.
 - [pyckup.base](_autosummary/pyckup.base.html.md): | &#96;get_local_file_bytes_or_folder_mapping&#96;(key)   | Get byte contents given a filepath   |
 - [pyckup.sources](_autosummary/pyckup.sources.html.md): Data sources
 - [pyckup.sources.owid](_autosummary/pyckup.sources.owid.html.md): OWID data source.
 - [pyckup.util](_autosummary/pyckup.util.html.md): Utils for pyckyp
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-08 10:36 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
+- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-08 10:47 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
 
 ## Optional
 

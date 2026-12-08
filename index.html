@@ -106,31 +106,30 @@
 
 <section id="pyckup">
 <h1>pyckup<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#pyckup">¶</a></h1>
-<p>Tools to provide easy access to prepared data to data scientists that can’t
-be asked.</p>
-<p>They just want to get on with the fun – <strong>not</strong> get stuck in data access and
-data preparation concerns. And they should want that!</p>
-<p>Of course, someone needed to do the work of getting the data from where and how it is,
-to where and how it needs to be (for a particular problem and context).</p>
-<p>What we believe is that this work should not only be less tedious and less
-time-consuming (see py2store and related for that!), but also, once it’s done,
-it shouldn’t have to be re-done every time someone wants to kick the data
-around.</p>
-<p>So we made <code class="docutils literal notranslate"><span class="pre">pyckup</span></code>.</p>
-<p>We hope it helps.</p>
-</section>
-<section id="install">
-<h1>install<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#install">¶</a></h1>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">pip</span> <span class="n">install</span> <span class="n">pyckup</span>
+<p>Get the contents of a url or a file path with one function, <code class="docutils literal notranslate"><span class="pre">grab</span></code>: the protocol (the part left of <code class="docutils literal notranslate"><span class="pre">://</span></code>) picks how to fetch it.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">pip<span class="w"> </span>install<span class="w"> </span>pyckup
+</span></code></pre></div>
+</div>
+
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">from</span><span class="w"> </span><span class="nn">pyckup</span><span class="w"> </span><span class="kn">import</span> <span class="n">grab</span>
+</span><span id="line-2">
+</span><span id="line-3"><span class="n">grab</span><span class="p">(</span><span class="s1">'https://raw.githubusercontent.com/i2mint/pyckup/master/LICENSE'</span><span class="p">)</span>  <span class="c1"># bytes</span>
+</span><span id="line-4"><span class="n">grab</span><span class="p">(</span><span class="s1">'/some/folder'</span><span class="p">)</span>  <span class="c1"># a folder gives you a dol.Files mapping</span>
 </span></code></pre></div>
 </div>
 </section>
+<section id="why">
+<h1>Why<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#why">¶</a></h1>
+<p>Tools to provide easy access to prepared data to data scientists that can’t be asked.</p>
+<p>They just want to get on with the fun – <strong>not</strong> get stuck in data access and data preparation concerns. And they should want that!</p>
+<p>Of course, someone needed to do the work of getting the data from where and how it is, to where and how it needs to be (for a particular problem and context).</p>
+<p>What we believe is that this work should not only be less tedious and less time-consuming (see py2store and related for that!), but also, once it’s done, it shouldn’t have to be re-done every time someone wants to kick the data around.</p>
+<p>So we made <code class="docutils literal notranslate"><span class="pre">pyckup</span></code>.</p>
+<p>We hope it helps.</p>
+</section>
 <section id="usage">
 <h1>Usage<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#usage">¶</a></h1>
-<p>A protocol is what’s to the left of <code class="docutils literal notranslate"><span class="pre">://</span></code> in a url.
-You’ve seen’em. For example, <code class="docutils literal notranslate"><span class="pre">http</span></code> and <code class="docutils literal notranslate"><span class="pre">https</span></code>.
-Well, if you try grabbing a valid url, you’ll get <code class="docutils literal notranslate"><span class="pre">bytes</span></code> out of it,
-without having to make an actual http request yourself.</p>
+<p>A protocol is what’s to the left of <code class="docutils literal notranslate"><span class="pre">://</span></code> in a url. You’ve seen’em. For example, <code class="docutils literal notranslate"><span class="pre">http</span></code> and <code class="docutils literal notranslate"><span class="pre">https</span></code>. Well, if you try grabbing a valid url, you’ll get <code class="docutils literal notranslate"><span class="pre">bytes</span></code> out of it, without having to make an actual http request yourself.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">&gt;&gt;&gt; b = grab('https://raw.githubusercontent.com/i2mint/pyckup/master/LICENSE')
 </span><span id="line-2">&gt;&gt;&gt; isinstance(b, bytes)
 </span><span id="line-3">True
@@ -149,18 +148,12 @@ without having to make an actual http request yourself.</p>
 </span><span id="line-2">&gt;&gt;&gt; assert file_bytes == b
 </span></code></pre></div>
 </div>
-<p>There wasn’t really a protocol there, but when <code class="docutils literal notranslate"><span class="pre">grab</span></code> sees that the url
-you’re passing it starts with a slash, it automatically prepends a <code class="docutils literal notranslate"><span class="pre">file://</span></code>
-to it, like most browswers do.
-You can also specify the <code class="docutils literal notranslate"><span class="pre">file://</span></code> protocol explicitly (again, like in
-most browsers):</p>
+<p>There wasn’t really a protocol there, but when <code class="docutils literal notranslate"><span class="pre">grab</span></code> sees that the url you’re passing it starts with a slash, it automatically prepends a <code class="docutils literal notranslate"><span class="pre">file://</span></code> to it, like most browswers do. You can also specify the <code class="docutils literal notranslate"><span class="pre">file://</span></code> protocol explicitly (again, like in most browsers):</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">&gt;&gt;&gt; file_bytes_2 = grab('file://' + filepath)
 </span><span id="line-2">&gt;&gt;&gt; assert file_bytes_2 == file_bytes == b
 </span></code></pre></div>
 </div>
-<p>If your filepath points to a folder, you’ll get back a <code class="docutils literal notranslate"><span class="pre">dol.Files</span></code> object,
-which is a <code class="docutils literal notranslate"><span class="pre">Mapping</span></code> whose keys are file paths (relative to the folder) and
-the values are the bytes (acquired lazily) of the corresponding file’s contents.</p>
+<p>If your filepath points to a folder, you’ll get back a <code class="docutils literal notranslate"><span class="pre">dol.Files</span></code> object, which is a <code class="docutils literal notranslate"><span class="pre">Mapping</span></code> whose keys are file paths (relative to the folder) and the values are the bytes (acquired lazily) of the corresponding file’s contents.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">&gt;&gt;&gt; import os, typing
 </span><span id="line-2">&gt;&gt;&gt; folder, filename = os.path.dirname(filepath), os.path.basename(filepath)
 </span><span id="line-3">&gt;&gt;&gt; f = grab(folder)
@@ -172,20 +165,13 @@ the values are the bytes (acquired lazily) of the corresponding file’s content
 </span><span id="line-9">&gt;&gt;&gt; assert file_bytes_3 == file_bytes_2 == file_bytes == b
 </span></code></pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">grab</span></code> can handle various protocols, according to what packages it finds
-on your system. For example, if you have <code class="docutils literal notranslate"><span class="pre">haggle</span></code>
-(https://pypi.org/project/haggle/) installed, you’ll find that <code class="docutils literal notranslate"><span class="pre">kaggle</span></code>
-is also a valid protocol.</p>
+<p><code class="docutils literal notranslate"><span class="pre">grab</span></code> can handle various protocols, according to what packages it finds on your system. For example, if you have <code class="docutils literal notranslate"><span class="pre">haggle</span></code> (https://pypi.org/project/haggle/) installed, you’ll find that <code class="docutils literal notranslate"><span class="pre">kaggle</span></code> is also a valid protocol.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">&gt;&gt;&gt; sorted(grab.dflt_protocols) # doctest: +SKIP
 </span><span id="line-2">['file', 'http', 'https', 'kaggle']
 </span></code></pre></div>
 </div>
-<p>Notice that <code class="docutils literal notranslate"><span class="pre">grab</span></code> has an argument called <code class="docutils literal notranslate"><span class="pre">protocols</span></code>.
-Yes, this means you have control.
-You just need to specify a mapping between protocol strings and the “url_to_content”
-function that should be used to get the content from that url.</p>
-<p>In the following we’ll add a fake <code class="docutils literal notranslate"><span class="pre">foo</span></code> protocol that doesn’t really fetch any
-data, but applies <code class="docutils literal notranslate"><span class="pre">str.upper</span></code> to the url, but you get the point.</p>
+<p>Notice that <code class="docutils literal notranslate"><span class="pre">grab</span></code> has an argument called <code class="docutils literal notranslate"><span class="pre">protocols</span></code>. Yes, this means you have control. You just need to specify a mapping between protocol strings and the “url_to_content” function that should be used to get the content from that url.</p>
+<p>In the following we’ll add a fake <code class="docutils literal notranslate"><span class="pre">foo</span></code> protocol that doesn’t really fetch any data, but applies <code class="docutils literal notranslate"><span class="pre">str.upper</span></code> to the url, but you get the point.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">&gt;&gt;&gt; from functools import partial
 </span><span id="line-2">&gt;&gt;&gt; from pyckup.base import dflt_protocols
 </span><span id="line-3">&gt;&gt;&gt; mygrab = partial(grab, protocols=dict(dflt_protocols, foo=str.upper))
@@ -208,9 +194,7 @@ data, but applies <code class="docutils literal notranslate"><span class="pre">s
 </div>
 <section id="grab-file-contents">
 <h2>Grab file contents<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#grab-file-contents" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#grab-file-contents'">¶</a></h2>
-<p>Specifying a “file” protocol (i.e. prefixing your string with
-“file://” – followed by a full path) will give you the contents of the file
-in bytes.</p>
+<p>Specifying a “file” protocol (i.e. prefixing your string with “file://” – followed by a full path) will give you the contents of the file in bytes.</p>
 
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">from</span><span class="w"> </span><span class="nn">pyckup</span><span class="w"> </span><span class="kn">import</span> <span class="n">grab</span>
 </span><span id="line-2">
@@ -220,11 +204,7 @@ in bytes.</p>
 </span><span id="line-6"><span class="c1"># from pyckup.base import grab, protocols</span>
 </span></code></pre></div>
 </div>
-<p>But you can also use a full path, or other natural means of specifying files.
-In that case though, <code class="docutils literal notranslate"><span class="pre">grab</span></code> will try to give you the contents in a convenient type
-(e.g. a <code class="docutils literal notranslate"><span class="pre">dict</span></code> for <code class="docutils literal notranslate"><span class="pre">.json</span></code>, a python object of <code class="docutils literal notranslate"><span class="pre">.pickle</span></code>, string for <code class="docutils literal notranslate"><span class="pre">.txt</span></code>…).
-This is convenient, but don’t depend on the type to strongly
-since it depends on what <code class="docutils literal notranslate"><span class="pre">py2store.misc</span></code> sets it to be.</p>
+<p>But you can also use a full path, or other natural means of specifying files. In that case though, <code class="docutils literal notranslate"><span class="pre">grab</span></code> will try to give you the contents in a convenient type (e.g. a <code class="docutils literal notranslate"><span class="pre">dict</span></code> for <code class="docutils literal notranslate"><span class="pre">.json</span></code>, a python object of <code class="docutils literal notranslate"><span class="pre">.pickle</span></code>, string for <code class="docutils literal notranslate"><span class="pre">.txt</span></code>…). This is convenient, but don’t depend on the type to strongly since it depends on what <code class="docutils literal notranslate"><span class="pre">py2store.misc</span></code> sets it to be.</p>
 
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">from</span><span class="w"> </span><span class="nn">pyckup</span><span class="w"> </span><span class="kn">import</span> <span class="n">grab</span>
 </span><span id="line-2">
@@ -257,10 +237,7 @@ since it depends on what <code class="docutils literal notranslate"><span class=
 </section>
 <section id="grab-stuff-from-kaggle">
 <h2>Grab stuff from kaggle<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#grab-stuff-from-kaggle" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#grab-stuff-from-kaggle'">¶</a></h2>
-<p>Note: If you want to access kaggle datasets with <code class="docutils literal notranslate"><span class="pre">pyckup</span></code>,
-you’ll need to get an account.
-See <a class="reference external" href="https://github.com/otosense/haggle#api-credentials" rel="nofollow noopener">haggle<svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>
-for more information.</p>
+<p>Note: If you want to access kaggle datasets with <code class="docutils literal notranslate"><span class="pre">pyckup</span></code>, you’ll need to get an account. See <a class="reference external" href="https://github.com/otosense/haggle#api-credentials" rel="nofollow noopener">haggle<svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a> for more information.</p>
 
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">from</span><span class="w"> </span><span class="nn">pyckup</span><span class="w"> </span><span class="kn">import</span> <span class="n">grab</span>
 </span><span id="line-2">
@@ -275,12 +252,12 @@ for more information.</p>
 
 </section>
 </section>
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-08 10:36 UTC from <a href="https://github.com/i2mint/pyckup/commit/4a31022a13d07d6233e6b49cc1b83515db6b6106">4a31022</a> (master) · pyckup 0.1.4 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-08 10:47 UTC from <a href="https://github.com/i2mint/pyckup/commit/0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a">0a5f6a6</a> (master) · pyckup 0.1.5 · <a href="about-this-build.html">about this build</a></p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
 <li></li>
-<li><a :data-current="activeSection === '#install'" class="reference internal" href="#install">install</a></li>
+<li><a :data-current="activeSection === '#why'" class="reference internal" href="#why">Why</a></li>
 <li><a :data-current="activeSection === '#usage'" class="reference internal" href="#usage">Usage</a></li>
 <li><a :data-current="activeSection === '#examples'" class="reference internal" href="#examples">Examples</a><ul>
 <li><a :data-current="activeSection === '#grab-file-contents'" class="reference internal" href="#grab-file-contents">Grab file contents</a></li>
@@ -301,7 +278,7 @@ for more information.</p>
 </div>
 </footer>
 </div>
-<script src="_static/documentation_options.js?v=fd825880"></script>
+<script src="_static/documentation_options.js?v=59fadc99"></script>
 <script src="_static/doctools.js?v=fd6eb6e6"></script>
 <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="_static/clipboard.min.js?v=a7894cd8"></script>

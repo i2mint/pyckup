@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-08T10:36:13Z",
+  "built_at": "2026-12-08T10:47:25Z",
   "package": {
     "name": "pyckup",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "display_name": "pyckup",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "4a31022a13d07d6233e6b49cc1b83515db6b6106",
-    "short_commit": "4a31022",
+    "commit": "0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a",
+    "short_commit": "0a5f6a6",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/pyckup",
-    "commit_url": "https://github.com/i2mint/pyckup/commit/4a31022a13d07d6233e6b49cc1b83515db6b6106",
+    "commit_url": "https://github.com/i2mint/pyckup/commit/0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/pyckup",
-    "sha": "4a31022a13d07d6233e6b49cc1b83515db6b6106",
+    "sha": "0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "48041157512",
-    "run_url": "https://github.com/i2mint/pyckup/actions/runs/48041157512",
+    "run_id": "48042989826",
+    "run_url": "https://github.com/i2mint/pyckup/actions/runs/48042989826",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -60,11 +60,11 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.4",
+    "latest": "0.1.5",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/pyckup && cd pyckup\ngit checkout 4a31022a13d07d6233e6b49cc1b83515db6b6106\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/pyckup && cd pyckup\ngit checkout 0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

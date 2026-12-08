@@ -1,4 +1,4 @@
-> built 2026-12-08 10:36 UTC from 4a31022 (master) · pyckup 0.1.4. Details: build_info.json
+> built 2026-12-08 10:47 UTC from 0a5f6a6 (master) · pyckup 0.1.5. Details: build_info.json
 
 # index.html.md
 
@@ -6,36 +6,37 @@
 
 # pyckup
 
-Tools to provide easy access to prepared data to data scientists that can’t
-be asked.
+Get the contents of a url or a file path with one function, `grab`: the protocol (the part left of `://`) picks how to fetch it.
 
-They just want to get on with the fun – **not** get stuck in data access and
-data preparation concerns. And they should want that!
+```bash
+pip install pyckup
+```
 
-Of course, someone needed to do the work of getting the data from where and how it is,
-to where and how it needs to be (for a particular problem and context).
+<!-- wads-docs: skip - fetches a url and uses a placeholder folder path -->
+```python
+from pyckup import grab
 
-What we believe is that this work should not only be less tedious and less
-time-consuming (see py2store and related for that!), but also, once it’s done,
-it shouldn’t have to be re-done every time someone wants to kick the data
-around.
+grab('https://raw.githubusercontent.com/i2mint/pyckup/master/LICENSE')  # bytes
+grab('/some/folder')  # a folder gives you a dol.Files mapping
+```
+
+# Why
+
+Tools to provide easy access to prepared data to data scientists that can’t be asked.
+
+They just want to get on with the fun – **not** get stuck in data access and data preparation concerns. And they should want that!
+
+Of course, someone needed to do the work of getting the data from where and how it is, to where and how it needs to be (for a particular problem and context).
+
+What we believe is that this work should not only be less tedious and less time-consuming (see py2store and related for that!), but also, once it’s done, it shouldn’t have to be re-done every time someone wants to kick the data around.
 
 So we made `pyckup`.
 
 We hope it helps.
 
-# install
-
-```default
-pip install pyckup
-```
-
 # Usage
 
-A protocol is what’s to the left of `://` in a url.
-You’ve seen’em. For example, `http` and `https`.
-Well, if you try grabbing a valid url, you’ll get `bytes` out of it,
-without having to make an actual http request yourself.
+A protocol is what’s to the left of `://` in a url. You’ve seen’em. For example, `http` and `https`. Well, if you try grabbing a valid url, you’ll get `bytes` out of it, without having to make an actual http request yourself.
 
 ```none
 >>> b = grab('https://raw.githubusercontent.com/i2mint/pyckup/master/LICENSE')
@@ -58,20 +59,14 @@ A filepath is a url. So you should be able to grab it’s contents too.
 >>> assert file_bytes == b
 ```
 
-There wasn’t really a protocol there, but when `grab` sees that the url
-you’re passing it starts with a slash, it automatically prepends a `file://`
-to it, like most browswers do.
-You can also specify the `file://` protocol explicitly (again, like in
-most browsers):
+There wasn’t really a protocol there, but when `grab` sees that the url you’re passing it starts with a slash, it automatically prepends a `file://` to it, like most browswers do. You can also specify the `file://` protocol explicitly (again, like in most browsers):
 
 ```none
 >>> file_bytes_2 = grab('file://' + filepath)
 >>> assert file_bytes_2 == file_bytes == b
 ```
 
-If your filepath points to a folder, you’ll get back a `dol.Files` object,
-which is a `Mapping` whose keys are file paths (relative to the folder) and
-the values are the bytes (acquired lazily) of the corresponding file’s contents.
+If your filepath points to a folder, you’ll get back a `dol.Files` object, which is a `Mapping` whose keys are file paths (relative to the folder) and the values are the bytes (acquired lazily) of the corresponding file’s contents.
 
 ```none
 >>> import os, typing
@@ -85,23 +80,16 @@ True
 >>> assert file_bytes_3 == file_bytes_2 == file_bytes == b
 ```
 
-`grab` can handle various protocols, according to what packages it finds
-on your system. For example, if you have `haggle`
-(https://pypi.org/project/haggle/) installed, you’ll find that `kaggle`
-is also a valid protocol.
+`grab` can handle various protocols, according to what packages it finds on your system. For example, if you have `haggle` (https://pypi.org/project/haggle/) installed, you’ll find that `kaggle` is also a valid protocol.
 
 ```none
 >>> sorted(grab.dflt_protocols) # doctest: +SKIP
 ['file', 'http', 'https', 'kaggle']
 ```
 
-Notice that `grab` has an argument called `protocols`.
-Yes, this means you have control.
-You just need to specify a mapping between protocol strings and the “url_to_content”
-function that should be used to get the content from that url.
+Notice that `grab` has an argument called `protocols`. Yes, this means you have control. You just need to specify a mapping between protocol strings and the “url_to_content” function that should be used to get the content from that url.
 
-In the following we’ll add a fake `foo` protocol that doesn’t really fetch any
-data, but applies `str.upper` to the url, but you get the point.
+In the following we’ll add a fake `foo` protocol that doesn’t really fetch any data, but applies `str.upper` to the url, but you get the point.
 
 ```none
 >>> from functools import partial
@@ -128,9 +116,7 @@ grab.dflt_protocols
 
 ## Grab file contents
 
-Specifying a “file” protocol (i.e. prefixing your string with
-“file://” – followed by a full path) will give you the contents of the file
-in bytes.
+Specifying a “file” protocol (i.e. prefixing your string with “file://” – followed by a full path) will give you the contents of the file in bytes.
 
 <!-- wads-docs: skip import prompts on stdin when the haggle directory is missing (pyckup#3) -->
 ```python
@@ -142,11 +128,7 @@ print(b.decode())
 # from pyckup.base import grab, protocols
 ```
 
-But you can also use a full path, or other natural means of specifying files.
-In that case though, `grab` will try to give you the contents in a convenient type
-(e.g. a `dict` for `.json`, a python object of `.pickle`, string for `.txt`…).
-This is convenient, but don’t depend on the type to strongly
-since it depends on what `py2store.misc` sets it to be.
+But you can also use a full path, or other natural means of specifying files. In that case though, `grab` will try to give you the contents in a convenient type (e.g. a `dict` for `.json`, a python object of `.pickle`, string for `.txt`…). This is convenient, but don’t depend on the type to strongly since it depends on what `py2store.misc` sets it to be.
 
 <!-- wads-docs: skip import prompts on stdin when the haggle directory is missing (pyckup#3) -->
 ```python
@@ -180,10 +162,7 @@ print(b[:100].decode())
 
 ## Grab stuff from kaggle
 
-Note: If you want to access kaggle datasets with `pyckup`,
-you’ll need to get an account.
-See [haggle](https://github.com/otosense/haggle#api-credentials)
-for more information.
+Note: If you want to access kaggle datasets with `pyckup`, you’ll need to get an account. See [haggle](https://github.com/otosense/haggle#api-credentials) for more information.
 
 <!-- wads-docs: skip import prompts on stdin when the haggle directory is missing (pyckup#3) -->
 ```python
@@ -464,7 +443,7 @@ Utils for pyckyp
 
 # About this build
 
-This documentation was built on **2026-12-08 10:36 UTC** from commit <a href="https://github.com/i2mint/pyckup/commit/4a31022a13d07d6233e6b49cc1b83515db6b6106"><code>4a31022</code></a> on branch <code>master</code>, for **pyckup 0.1.4** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-08 10:47 UTC** from commit <a href="https://github.com/i2mint/pyckup/commit/0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a"><code>0a5f6a6</code></a> on branch <code>master</code>, for **pyckup 0.1.5** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -473,7 +452,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/pyckup/commit/4a31022a13d07d6233e6b49cc1b83515db6b6106"><code>4a31022a13d07d6233e6b49cc1b83515db6b6106</code></a> |
+| Commit              | <a href="https://github.com/i2mint/pyckup/commit/0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a"><code>0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -484,9 +463,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/pyckup</code>                                                                 |
-| Run          | <a href="https://github.com/i2mint/pyckup/actions/runs/48041157512">48041157512</a>        |
+| Run          | <a href="https://github.com/i2mint/pyckup/actions/runs/48042989826">48042989826</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>4a31022a13d07d6233e6b49cc1b83515db6b6106</code> (in the history of the built commit) |
+| Event commit | <code>0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -511,13 +490,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/pyckup/0.1.4/">0.1.4</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/pyckup/0.1.5/">0.1.5</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/pyckup && cd pyckup
-git checkout 4a31022a13d07d6233e6b49cc1b83515db6b6106
+git checkout 0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
