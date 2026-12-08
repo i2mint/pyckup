@@ -128,10 +128,15 @@ def grab(key, protocols=None):
     protocols = protocols or dflt_protocols
 
     # A folder need not start with a separator (relative names, Windows drives)
-    if key.startswith(("/", "\\")) or (
-        "://" not in key and "file" in protocols and os.path.isdir(key)
-    ):
+    if key.startswith(("/", "\\")):
         key = "file://" + key
+    elif (
+        "://" not in key
+        and "file" in protocols
+        and os.path.isdir(os.path.expanduser(key))
+    ):
+        # absolute, so the mapping handed back still works after a chdir
+        key = "file://" + os.path.abspath(os.path.expanduser(key))
     if "://" in key:
         m = protocol_sep_p.match(key)
         if m:
