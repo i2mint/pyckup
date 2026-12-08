@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-23T01:58:01Z",
+  "built_at": "2026-12-08T10:36:13Z",
   "package": {
     "name": "pyckup",
-    "version": "0.1.2",
+    "version": "0.1.4",
     "display_name": "pyckup",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "a5c8cfd1035bce17826b23f9c403f0e7daaa296b",
-    "short_commit": "a5c8cfd",
+    "commit": "4a31022a13d07d6233e6b49cc1b83515db6b6106",
+    "short_commit": "4a31022",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/pyckup",
-    "commit_url": "https://github.com/i2mint/pyckup/commit/a5c8cfd1035bce17826b23f9c403f0e7daaa296b",
+    "commit_url": "https://github.com/i2mint/pyckup/commit/4a31022a13d07d6233e6b49cc1b83515db6b6106",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/pyckup",
-    "sha": "a5c8cfd1035bce17826b23f9c403f0e7daaa296b",
+    "sha": "4a31022a13d07d6233e6b49cc1b83515db6b6106",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45097367758",
-    "run_url": "https://github.com/i2mint/pyckup/actions/runs/45097367758",
+    "run_id": "48041157512",
+    "run_url": "https://github.com/i2mint/pyckup/actions/runs/48041157512",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,16 +60,14 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.3",
-    "relation": "behind",
+    "latest": "0.1.4",
+    "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/pyckup && cd pyckup\ngit checkout a5c8cfd1035bce17826b23f9c403f0e7daaa296b\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/pyckup && cd pyckup\ngit checkout 4a31022a13d07d6233e6b49cc1b83515db6b6106\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": false,
-    "notes": [
-      "The documented version (0.1.2) is behind the latest release on PyPI (0.1.3): `pip install pyckup` gives newer code than these docs describe."
-    ]
+    "aligned": true,
+    "notes": []
   }
 }

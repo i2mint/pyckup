@@ -166,176 +166,180 @@
 <span></span><code><span id="line-1"><span class="sd">"""</span>
 </span><span id="line-2"><span class="sd">Base</span>
 </span><span id="line-3"><span class="sd">"""</span>
-</span><span id="line-4"><span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">suppress</span>
-</span><span id="line-5"><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
-</span><span id="line-6"><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-</span><span id="line-7"><span class="kn">from</span><span class="w"> </span><span class="nn">dol.misc</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_obj</span>
-</span><span id="line-8"><span class="kn">from</span><span class="w"> </span><span class="nn">dol</span><span class="w"> </span><span class="kn">import</span> <span class="n">Files</span>
-</span><span id="line-9">
-</span><span id="line-10"><span class="n">ignore_if_module_not_found</span> <span class="o">=</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">ModuleNotFoundError</span><span class="p">,</span> <span class="ne">ImportError</span><span class="p">)</span>
-</span><span id="line-11"><span class="n">protocol_sep_p</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'(\w+)://(.+)'</span><span class="p">)</span>
-</span><span id="line-12">
-</span><span id="line-13"><span class="n">dflt_protocols</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-</span><span id="line-14">
+</span><span id="line-4">
+</span><span id="line-5"><span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">suppress</span>
+</span><span id="line-6"><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+</span><span id="line-7"><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+</span><span id="line-8"><span class="kn">from</span><span class="w"> </span><span class="nn">dol.misc</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_obj</span>
+</span><span id="line-9"><span class="kn">from</span><span class="w"> </span><span class="nn">dol</span><span class="w"> </span><span class="kn">import</span> <span class="n">Files</span>
+</span><span id="line-10">
+</span><span id="line-11"><span class="n">ignore_if_module_not_found</span> <span class="o">=</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">ModuleNotFoundError</span><span class="p">,</span> <span class="ne">ImportError</span><span class="p">)</span>
+</span><span id="line-12"><span class="n">protocol_sep_p</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\w+)://(.+)"</span><span class="p">)</span>
+</span><span id="line-13">
+</span><span id="line-14"><span class="n">dflt_protocols</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 </span><span id="line-15">
+</span><span id="line-16">
 <div class="viewcode-block" id="get_local_file_bytes_or_folder_mapping">
 <a class="viewcode-back" href="../../_autosummary/pyckup.base.html#pyckup.base.get_local_file_bytes_or_folder_mapping">[docs]</a>
-</span><span id="line-16"><span class="k">def</span><span class="w"> </span><span class="nf">get_local_file_bytes_or_folder_mapping</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
-</span><span id="line-17"><span class="w">    </span><span class="sd">"""Get byte contents given a filepath"""</span>
-</span><span id="line-18">    <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'file://'</span><span class="p">):</span>
-</span><span id="line-19">        <span class="n">key</span> <span class="o">=</span> <span class="n">key</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s1">'file://'</span><span class="p">)</span> <span class="p">:]</span>
-</span><span id="line-20">    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
-</span><span id="line-21">        <span class="k">return</span> <span class="n">Files</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
-</span><span id="line-22">    <span class="k">else</span><span class="p">:</span>
-</span><span id="line-23">        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
-</span><span id="line-24">            <span class="c1"># In case you're wondering if this closes fp:</span>
-</span><span id="line-25">            <span class="c1"># https://stackoverflow.com/a/9885287/5758423</span>
-</span><span id="line-26">            <span class="k">return</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span></div>
+</span><span id="line-17"><span class="k">def</span><span class="w"> </span><span class="nf">get_local_file_bytes_or_folder_mapping</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+</span><span id="line-18"><span class="w">    </span><span class="sd">"""Get byte contents given a filepath"""</span>
+</span><span id="line-19">    <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"file://"</span><span class="p">):</span>
+</span><span id="line-20">        <span class="n">key</span> <span class="o">=</span> <span class="n">key</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">"file://"</span><span class="p">)</span> <span class="p">:]</span>
+</span><span id="line-21">    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+</span><span id="line-22">        <span class="k">return</span> <span class="n">Files</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span id="line-23">    <span class="k">else</span><span class="p">:</span>
+</span><span id="line-24">        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+</span><span id="line-25">            <span class="c1"># In case you're wondering if this closes fp:</span>
+</span><span id="line-26">            <span class="c1"># https://stackoverflow.com/a/9885287/5758423</span>
+</span><span id="line-27">            <span class="k">return</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span></div>
 
-</span><span id="line-27">
 </span><span id="line-28">
-</span><span id="line-29"><span class="n">dflt_protocols</span><span class="p">[</span><span class="s1">'file'</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_local_file_bytes_or_folder_mapping</span>
-</span><span id="line-30">
-</span><span id="line-31"><span class="k">with</span> <span class="n">ignore_if_module_not_found</span><span class="p">:</span>
-</span><span id="line-32">    <span class="kn">from</span><span class="w"> </span><span class="nn">haggle</span><span class="w"> </span><span class="kn">import</span> <span class="n">KaggleDatasets</span>
-</span><span id="line-33">
-</span><span id="line-34">    <span class="n">kaggle_data</span> <span class="o">=</span> <span class="n">KaggleDatasets</span><span class="p">()</span>
-</span><span id="line-35">
-</span><span id="line-36">    <span class="k">def</span><span class="w"> </span><span class="nf">get_kaggle_data</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
-</span><span id="line-37"><span class="w">        </span><span class="sd">"""Get the zip object of a kaggle dataset (downloaded if not cached locally)"""</span>
-</span><span id="line-38">        <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'kaggle://'</span><span class="p">):</span>
-</span><span id="line-39">            <span class="n">key</span> <span class="o">=</span> <span class="n">key</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s1">'kaggle://'</span><span class="p">)</span> <span class="p">:]</span>
-</span><span id="line-40">        <span class="k">return</span> <span class="n">kaggle_data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-</span><span id="line-41">
-</span><span id="line-42">    <span class="n">dflt_protocols</span><span class="p">[</span><span class="s1">'kaggle'</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_kaggle_data</span>
-</span><span id="line-43">
-</span><span id="line-44"><span class="k">with</span> <span class="n">ignore_if_module_not_found</span><span class="p">:</span>
-</span><span id="line-45">    <span class="kn">from</span><span class="w"> </span><span class="nn">graze</span><span class="w"> </span><span class="kn">import</span> <span class="n">Graze</span>
-</span><span id="line-46">
-</span><span id="line-47">    <span class="n">graze</span> <span class="o">=</span> <span class="n">Graze</span><span class="p">()</span><span class="o">.</span><span class="fm">__getitem__</span>
-</span><span id="line-48">    <span class="n">dflt_protocols</span><span class="p">[</span><span class="s1">'http'</span><span class="p">]</span> <span class="o">=</span> <span class="n">graze</span>
-</span><span id="line-49">    <span class="n">dflt_protocols</span><span class="p">[</span><span class="s1">'https'</span><span class="p">]</span> <span class="o">=</span> <span class="n">graze</span>
-</span><span id="line-50">
+</span><span id="line-29">
+</span><span id="line-30"><span class="n">dflt_protocols</span><span class="p">[</span><span class="s2">"file"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_local_file_bytes_or_folder_mapping</span>
+</span><span id="line-31">
+</span><span id="line-32"><span class="k">with</span> <span class="n">ignore_if_module_not_found</span><span class="p">:</span>
+</span><span id="line-33">    <span class="kn">from</span><span class="w"> </span><span class="nn">haggle</span><span class="w"> </span><span class="kn">import</span> <span class="n">KaggleDatasets</span>
+</span><span id="line-34">
+</span><span id="line-35">    <span class="n">kaggle_data</span> <span class="o">=</span> <span class="n">KaggleDatasets</span><span class="p">()</span>
+</span><span id="line-36">
+</span><span id="line-37">    <span class="k">def</span><span class="w"> </span><span class="nf">get_kaggle_data</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+</span><span id="line-38"><span class="w">        </span><span class="sd">"""Get the zip object of a kaggle dataset (downloaded if not cached locally)"""</span>
+</span><span id="line-39">        <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"kaggle://"</span><span class="p">):</span>
+</span><span id="line-40">            <span class="n">key</span> <span class="o">=</span> <span class="n">key</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">"kaggle://"</span><span class="p">)</span> <span class="p">:]</span>
+</span><span id="line-41">        <span class="k">return</span> <span class="n">kaggle_data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+</span><span id="line-42">
+</span><span id="line-43">    <span class="n">dflt_protocols</span><span class="p">[</span><span class="s2">"kaggle"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_kaggle_data</span>
+</span><span id="line-44">
+</span><span id="line-45"><span class="k">with</span> <span class="n">ignore_if_module_not_found</span><span class="p">:</span>
+</span><span id="line-46">    <span class="kn">from</span><span class="w"> </span><span class="nn">graze</span><span class="w"> </span><span class="kn">import</span> <span class="n">Graze</span>
+</span><span id="line-47">
+</span><span id="line-48">    <span class="n">graze</span> <span class="o">=</span> <span class="n">Graze</span><span class="p">()</span><span class="o">.</span><span class="fm">__getitem__</span>
+</span><span id="line-49">    <span class="n">dflt_protocols</span><span class="p">[</span><span class="s2">"http"</span><span class="p">]</span> <span class="o">=</span> <span class="n">graze</span>
+</span><span id="line-50">    <span class="n">dflt_protocols</span><span class="p">[</span><span class="s2">"https"</span><span class="p">]</span> <span class="o">=</span> <span class="n">graze</span>
 </span><span id="line-51">
+</span><span id="line-52">
 <div class="viewcode-block" id="grab">
 <a class="viewcode-back" href="../../_autosummary/pyckup.base.html#pyckup.base.grab">[docs]</a>
-</span><span id="line-52"><span class="k">def</span><span class="w"> </span><span class="nf">grab</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">protocols</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-</span><span id="line-53"><span class="w">    </span><span class="sd">"""</span>
-</span><span id="line-54"><span class="sd">    Grab data from various protocols.</span>
-</span><span id="line-55">
-</span><span id="line-56"><span class="sd">    A protocol is what's to the left of ``://`` in a url.</span>
-</span><span id="line-57"><span class="sd">    You've seen'em. For example, ``http`` and ``https``.</span>
-</span><span id="line-58"><span class="sd">    Well, if you try grabbing a valid url, you'll get ``bytes`` out of it,</span>
-</span><span id="line-59"><span class="sd">    without having to make an actual http request yourself.</span>
-</span><span id="line-60">
-</span><span id="line-61"><span class="sd">        &gt;&gt;&gt; b = grab('https://raw.githubusercontent.com/i2mint/pyckup/master/LICENSE')</span>
-</span><span id="line-62"><span class="sd">        &gt;&gt;&gt; isinstance(b, bytes)</span>
-</span><span id="line-63"><span class="sd">        True</span>
-</span><span id="line-64">
-</span><span id="line-65"><span class="sd">        Now let's put those bytes in a file:</span>
-</span><span id="line-66">
+</span><span id="line-53"><span class="k">def</span><span class="w"> </span><span class="nf">grab</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">protocols</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span id="line-54"><span class="w">    </span><span class="sd">"""</span>
+</span><span id="line-55"><span class="sd">    Grab data from various protocols.</span>
+</span><span id="line-56">
+</span><span id="line-57"><span class="sd">    A protocol is what's to the left of ``://`` in a url.</span>
+</span><span id="line-58"><span class="sd">    You've seen'em. For example, ``http`` and ``https``.</span>
+</span><span id="line-59"><span class="sd">    Well, if you try grabbing a valid url, you'll get ``bytes`` out of it,</span>
+</span><span id="line-60"><span class="sd">    without having to make an actual http request yourself.</span>
+</span><span id="line-61">
+</span><span id="line-62"><span class="sd">        &gt;&gt;&gt; b = grab('https://raw.githubusercontent.com/i2mint/pyckup/master/LICENSE')</span>
+</span><span id="line-63"><span class="sd">        &gt;&gt;&gt; isinstance(b, bytes)</span>
+</span><span id="line-64"><span class="sd">        True</span>
+</span><span id="line-65">
+</span><span id="line-66"><span class="sd">        Now let's put those bytes in a file:</span>
 </span><span id="line-67">
-</span><span id="line-68"><span class="sd">        &gt;&gt;&gt; from tempfile import mktemp</span>
-</span><span id="line-69"><span class="sd">        &gt;&gt;&gt; filepath = mktemp()</span>
-</span><span id="line-70"><span class="sd">        &gt;&gt;&gt; with open(filepath, 'wb') as fp:</span>
-</span><span id="line-71"><span class="sd">        ...     n_bytes_written = fp.write(b);</span>
-</span><span id="line-72"><span class="sd">        &gt;&gt;&gt; assert n_bytes_written == len(b)</span>
-</span><span id="line-73">
-</span><span id="line-74"><span class="sd">    A filepath is a url. So you should be able to grab it's contents too.</span>
-</span><span id="line-75">
-</span><span id="line-76"><span class="sd">        &gt;&gt;&gt; file_bytes = grab(filepath)</span>
-</span><span id="line-77"><span class="sd">        &gt;&gt;&gt; assert file_bytes == b</span>
-</span><span id="line-78">
-</span><span id="line-79"><span class="sd">    There wasn't really a protocol there, but when ``grab`` sees that the url</span>
-</span><span id="line-80"><span class="sd">    you're passing it starts with a slash, it automatically prepends a ``file://``</span>
-</span><span id="line-81"><span class="sd">    to it, like most browswers do.</span>
-</span><span id="line-82"><span class="sd">    You can also specify the ``file://`` protocol explicitly (again, like in</span>
-</span><span id="line-83"><span class="sd">    most browsers):</span>
-</span><span id="line-84">
-</span><span id="line-85"><span class="sd">        &gt;&gt;&gt; file_bytes_2 = grab('file://' + filepath)</span>
-</span><span id="line-86"><span class="sd">        &gt;&gt;&gt; assert file_bytes_2 == file_bytes == b</span>
-</span><span id="line-87">
-</span><span id="line-88"><span class="sd">    If your filepath points to a folder, you'll get back a ``dol.Files`` object,</span>
-</span><span id="line-89"><span class="sd">    which is a ``Mapping`` whose keys are file paths (relative to the folder) and</span>
-</span><span id="line-90"><span class="sd">    the values are the bytes (acquired lazily) of the corresponding file's contents.</span>
-</span><span id="line-91">
-</span><span id="line-92"><span class="sd">        &gt;&gt;&gt; import os, typing</span>
-</span><span id="line-93"><span class="sd">        &gt;&gt;&gt; folder, filename = os.path.dirname(filepath), os.path.basename(filepath)</span>
-</span><span id="line-94"><span class="sd">        &gt;&gt;&gt; f = grab(folder)</span>
-</span><span id="line-95"><span class="sd">        &gt;&gt;&gt; isinstance(f, typing.Mapping)</span>
-</span><span id="line-96"><span class="sd">        True</span>
-</span><span id="line-97"><span class="sd">        &gt;&gt;&gt; filename in f</span>
-</span><span id="line-98"><span class="sd">        True</span>
-</span><span id="line-99"><span class="sd">        &gt;&gt;&gt; file_bytes_3 = f[filename]</span>
-</span><span id="line-100"><span class="sd">        &gt;&gt;&gt; assert file_bytes_3 == file_bytes_2 == file_bytes == b</span>
-</span><span id="line-101">
-</span><span id="line-102"><span class="sd">    ``grab`` can handle various protocols, according to what packages it finds</span>
-</span><span id="line-103"><span class="sd">    on your system. For example, if you have ``haggle``</span>
-</span><span id="line-104"><span class="sd">    (https://pypi.org/project/haggle/) installed, you'll find that ``kaggle``</span>
-</span><span id="line-105"><span class="sd">    is also a valid protocol.</span>
-</span><span id="line-106">
-</span><span id="line-107"><span class="sd">        &gt;&gt;&gt; sorted(grab.dflt_protocols) # doctest: +SKIP</span>
-</span><span id="line-108"><span class="sd">        ['file', 'http', 'https', 'kaggle']</span>
-</span><span id="line-109">
-</span><span id="line-110"><span class="sd">    Notice that ``grab`` has an argument called ``protocols``.</span>
-</span><span id="line-111"><span class="sd">    Yes, this means you have control.</span>
-</span><span id="line-112"><span class="sd">    You just need to specify a mapping between protocol strings and the "url_to_content"</span>
-</span><span id="line-113"><span class="sd">    function that should be used to get the content from that url.</span>
-</span><span id="line-114">
-</span><span id="line-115"><span class="sd">    In the following we'll add a fake ``foo`` protocol that doesn't really fetch any</span>
-</span><span id="line-116"><span class="sd">    data, but applies ``str.upper`` to the url, but you get the point.</span>
-</span><span id="line-117">
-</span><span id="line-118"><span class="sd">        &gt;&gt;&gt; from functools import partial</span>
-</span><span id="line-119"><span class="sd">        &gt;&gt;&gt; from pyckup.base import dflt_protocols</span>
-</span><span id="line-120"><span class="sd">        &gt;&gt;&gt; mygrab = partial(grab, protocols=dict(dflt_protocols, foo=str.upper))</span>
-</span><span id="line-121"><span class="sd">        &gt;&gt;&gt; mygrab('foo://a_fake_url')</span>
-</span><span id="line-122"><span class="sd">        'FOO://A_FAKE_URL'</span>
-</span><span id="line-123">
-</span><span id="line-124"><span class="sd">    """</span>
-</span><span id="line-125">    <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">protocols</span><span class="p">):</span>
-</span><span id="line-126">        <span class="n">protocols</span> <span class="o">=</span> <span class="n">protocols</span><span class="p">()</span>
-</span><span id="line-127">    <span class="n">protocols</span> <span class="o">=</span> <span class="n">protocols</span> <span class="ow">or</span> <span class="n">dflt_protocols</span>
-</span><span id="line-128">
-</span><span id="line-129">    <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span> <span class="ow">or</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'</span><span class="se">\\</span><span class="s1">'</span><span class="p">):</span>
-</span><span id="line-130">        <span class="n">key</span> <span class="o">=</span> <span class="s1">'file://'</span> <span class="o">+</span> <span class="n">key</span>
-</span><span id="line-131">    <span class="k">if</span> <span class="s1">'://'</span> <span class="ow">in</span> <span class="n">key</span><span class="p">:</span>
-</span><span id="line-132">        <span class="n">m</span> <span class="o">=</span> <span class="n">protocol_sep_p</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
-</span><span id="line-133">        <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
-</span><span id="line-134">            <span class="n">protocol</span><span class="p">,</span> <span class="n">ref</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span>
-</span><span id="line-135">            <span class="n">protocol_func</span> <span class="o">=</span> <span class="n">protocols</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">protocol</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-</span><span id="line-136">            <span class="k">if</span> <span class="n">protocol_func</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-137">                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Unrecognized protocol: </span><span class="si">{</span><span class="n">protocol</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
-</span><span id="line-138">            <span class="k">else</span><span class="p">:</span>
-</span><span id="line-139">                <span class="k">return</span> <span class="n">protocol_func</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
-</span><span id="line-140">
-</span><span id="line-141">    <span class="k">return</span> <span class="n">get_obj</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></div>
+</span><span id="line-68">
+</span><span id="line-69"><span class="sd">        &gt;&gt;&gt; from tempfile import mktemp</span>
+</span><span id="line-70"><span class="sd">        &gt;&gt;&gt; filepath = mktemp()</span>
+</span><span id="line-71"><span class="sd">        &gt;&gt;&gt; with open(filepath, 'wb') as fp:</span>
+</span><span id="line-72"><span class="sd">        ...     n_bytes_written = fp.write(b);</span>
+</span><span id="line-73"><span class="sd">        &gt;&gt;&gt; assert n_bytes_written == len(b)</span>
+</span><span id="line-74">
+</span><span id="line-75"><span class="sd">    A filepath is a url. So you should be able to grab it's contents too.</span>
+</span><span id="line-76">
+</span><span id="line-77"><span class="sd">        &gt;&gt;&gt; file_bytes = grab(filepath)</span>
+</span><span id="line-78"><span class="sd">        &gt;&gt;&gt; assert file_bytes == b</span>
+</span><span id="line-79">
+</span><span id="line-80"><span class="sd">    There wasn't really a protocol there, but when ``grab`` sees that the url</span>
+</span><span id="line-81"><span class="sd">    you're passing it starts with a slash, it automatically prepends a ``file://``</span>
+</span><span id="line-82"><span class="sd">    to it, like most browswers do.</span>
+</span><span id="line-83"><span class="sd">    You can also specify the ``file://`` protocol explicitly (again, like in</span>
+</span><span id="line-84"><span class="sd">    most browsers):</span>
+</span><span id="line-85">
+</span><span id="line-86"><span class="sd">        &gt;&gt;&gt; file_bytes_2 = grab('file://' + filepath)</span>
+</span><span id="line-87"><span class="sd">        &gt;&gt;&gt; assert file_bytes_2 == file_bytes == b</span>
+</span><span id="line-88">
+</span><span id="line-89"><span class="sd">    If your filepath points to a folder, you'll get back a ``dol.Files`` object,</span>
+</span><span id="line-90"><span class="sd">    which is a ``Mapping`` whose keys are file paths (relative to the folder) and</span>
+</span><span id="line-91"><span class="sd">    the values are the bytes (acquired lazily) of the corresponding file's contents.</span>
+</span><span id="line-92">
+</span><span id="line-93"><span class="sd">        &gt;&gt;&gt; import os, typing</span>
+</span><span id="line-94"><span class="sd">        &gt;&gt;&gt; folder, filename = os.path.dirname(filepath), os.path.basename(filepath)</span>
+</span><span id="line-95"><span class="sd">        &gt;&gt;&gt; f = grab(folder)</span>
+</span><span id="line-96"><span class="sd">        &gt;&gt;&gt; isinstance(f, typing.Mapping)</span>
+</span><span id="line-97"><span class="sd">        True</span>
+</span><span id="line-98"><span class="sd">        &gt;&gt;&gt; filename in f</span>
+</span><span id="line-99"><span class="sd">        True</span>
+</span><span id="line-100"><span class="sd">        &gt;&gt;&gt; file_bytes_3 = f[filename]</span>
+</span><span id="line-101"><span class="sd">        &gt;&gt;&gt; assert file_bytes_3 == file_bytes_2 == file_bytes == b</span>
+</span><span id="line-102">
+</span><span id="line-103"><span class="sd">    ``grab`` can handle various protocols, according to what packages it finds</span>
+</span><span id="line-104"><span class="sd">    on your system. For example, if you have ``haggle``</span>
+</span><span id="line-105"><span class="sd">    (https://pypi.org/project/haggle/) installed, you'll find that ``kaggle``</span>
+</span><span id="line-106"><span class="sd">    is also a valid protocol.</span>
+</span><span id="line-107">
+</span><span id="line-108"><span class="sd">        &gt;&gt;&gt; sorted(grab.dflt_protocols) # doctest: +SKIP</span>
+</span><span id="line-109"><span class="sd">        ['file', 'http', 'https', 'kaggle']</span>
+</span><span id="line-110">
+</span><span id="line-111"><span class="sd">    Notice that ``grab`` has an argument called ``protocols``.</span>
+</span><span id="line-112"><span class="sd">    Yes, this means you have control.</span>
+</span><span id="line-113"><span class="sd">    You just need to specify a mapping between protocol strings and the "url_to_content"</span>
+</span><span id="line-114"><span class="sd">    function that should be used to get the content from that url.</span>
+</span><span id="line-115">
+</span><span id="line-116"><span class="sd">    In the following we'll add a fake ``foo`` protocol that doesn't really fetch any</span>
+</span><span id="line-117"><span class="sd">    data, but applies ``str.upper`` to the url, but you get the point.</span>
+</span><span id="line-118">
+</span><span id="line-119"><span class="sd">        &gt;&gt;&gt; from functools import partial</span>
+</span><span id="line-120"><span class="sd">        &gt;&gt;&gt; from pyckup.base import dflt_protocols</span>
+</span><span id="line-121"><span class="sd">        &gt;&gt;&gt; mygrab = partial(grab, protocols=dict(dflt_protocols, foo=str.upper))</span>
+</span><span id="line-122"><span class="sd">        &gt;&gt;&gt; mygrab('foo://a_fake_url')</span>
+</span><span id="line-123"><span class="sd">        'FOO://A_FAKE_URL'</span>
+</span><span id="line-124">
+</span><span id="line-125"><span class="sd">    """</span>
+</span><span id="line-126">    <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">protocols</span><span class="p">):</span>
+</span><span id="line-127">        <span class="n">protocols</span> <span class="o">=</span> <span class="n">protocols</span><span class="p">()</span>
+</span><span id="line-128">    <span class="n">protocols</span> <span class="o">=</span> <span class="n">protocols</span> <span class="ow">or</span> <span class="n">dflt_protocols</span>
+</span><span id="line-129">
+</span><span id="line-130">    <span class="c1"># A folder need not start with a separator (relative names, Windows drives)</span>
+</span><span id="line-131">    <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"/"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">))</span> <span class="ow">or</span> <span class="p">(</span>
+</span><span id="line-132">        <span class="s2">"://"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">key</span> <span class="ow">and</span> <span class="s2">"file"</span> <span class="ow">in</span> <span class="n">protocols</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span id="line-133">    <span class="p">):</span>
+</span><span id="line-134">        <span class="n">key</span> <span class="o">=</span> <span class="s2">"file://"</span> <span class="o">+</span> <span class="n">key</span>
+</span><span id="line-135">    <span class="k">if</span> <span class="s2">"://"</span> <span class="ow">in</span> <span class="n">key</span><span class="p">:</span>
+</span><span id="line-136">        <span class="n">m</span> <span class="o">=</span> <span class="n">protocol_sep_p</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span id="line-137">        <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
+</span><span id="line-138">            <span class="n">protocol</span><span class="p">,</span> <span class="n">ref</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span>
+</span><span id="line-139">            <span class="n">protocol_func</span> <span class="o">=</span> <span class="n">protocols</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">protocol</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="line-140">            <span class="k">if</span> <span class="n">protocol_func</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-141">                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unrecognized protocol: </span><span class="si">{</span><span class="n">protocol</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="line-142">            <span class="k">else</span><span class="p">:</span>
+</span><span id="line-143">                <span class="k">return</span> <span class="n">protocol_func</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span id="line-144">
+</span><span id="line-145">    <span class="k">return</span> <span class="n">get_obj</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></div>
 
-</span><span id="line-142">
-</span><span id="line-143">
-</span><span id="line-144"><span class="n">grab</span><span class="o">.</span><span class="n">dflt_protocols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">dflt_protocols</span><span class="p">)</span>
-</span><span id="line-145">
-</span><span id="line-146"><span class="kn">import</span><span class="w"> </span><span class="nn">urllib</span>
+</span><span id="line-146">
 </span><span id="line-147">
-</span><span id="line-148"><span class="n">DFLT_USER_AGENT</span> <span class="o">=</span> <span class="s1">'Wget/1.16 (linux-gnu)'</span>
+</span><span id="line-148"><span class="n">grab</span><span class="o">.</span><span class="n">dflt_protocols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">dflt_protocols</span><span class="p">)</span>
 </span><span id="line-149">
-</span><span id="line-150">
+</span><span id="line-150"><span class="kn">import</span><span class="w"> </span><span class="nn">urllib</span>
+</span><span id="line-151">
+</span><span id="line-152"><span class="n">DFLT_USER_AGENT</span> <span class="o">=</span> <span class="s2">"Wget/1.16 (linux-gnu)"</span>
+</span><span id="line-153">
+</span><span id="line-154">
 <div class="viewcode-block" id="url_2_bytes">
 <a class="viewcode-back" href="../../_autosummary/pyckup.base.html#pyckup.base.url_2_bytes">[docs]</a>
-</span><span id="line-151"><span class="k">def</span><span class="w"> </span><span class="nf">url_2_bytes</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">chk_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span> <span class="n">user_agent</span><span class="o">=</span><span class="n">DFLT_USER_AGENT</span><span class="p">):</span>
-</span><span id="line-152"><span class="w">    </span><span class="sd">"""get url content bytes"""</span>
-</span><span id="line-153">
-</span><span id="line-154">    <span class="k">def</span><span class="w"> </span><span class="nf">content_gen</span><span class="p">():</span>
-</span><span id="line-155">        <span class="n">req</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-</span><span id="line-156">        <span class="n">req</span><span class="o">.</span><span class="n">add_header</span><span class="p">(</span><span class="s1">'user-agent'</span><span class="p">,</span> <span class="n">user_agent</span><span class="p">)</span>
-</span><span id="line-157">        <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">req</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
-</span><span id="line-158">            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-</span><span id="line-159">                <span class="n">chk</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">chk_size</span><span class="p">)</span>
-</span><span id="line-160">                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chk</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-</span><span id="line-161">                    <span class="k">yield</span> <span class="n">chk</span>
-</span><span id="line-162">                <span class="k">else</span><span class="p">:</span>
-</span><span id="line-163">                    <span class="k">break</span>
-</span><span id="line-164">
-</span><span id="line-165">    <span class="k">return</span> <span class="sa">b</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">content_gen</span><span class="p">())</span></div>
+</span><span id="line-155"><span class="k">def</span><span class="w"> </span><span class="nf">url_2_bytes</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">chk_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span> <span class="n">user_agent</span><span class="o">=</span><span class="n">DFLT_USER_AGENT</span><span class="p">):</span>
+</span><span id="line-156"><span class="w">    </span><span class="sd">"""get url content bytes"""</span>
+</span><span id="line-157">
+</span><span id="line-158">    <span class="k">def</span><span class="w"> </span><span class="nf">content_gen</span><span class="p">():</span>
+</span><span id="line-159">        <span class="n">req</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+</span><span id="line-160">        <span class="n">req</span><span class="o">.</span><span class="n">add_header</span><span class="p">(</span><span class="s2">"user-agent"</span><span class="p">,</span> <span class="n">user_agent</span><span class="p">)</span>
+</span><span id="line-161">        <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">req</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
+</span><span id="line-162">            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span id="line-163">                <span class="n">chk</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">chk_size</span><span class="p">)</span>
+</span><span id="line-164">                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chk</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="line-165">                    <span class="k">yield</span> <span class="n">chk</span>
+</span><span id="line-166">                <span class="k">else</span><span class="p">:</span>
+</span><span id="line-167">                    <span class="k">break</span>
+</span><span id="line-168">
+</span><span id="line-169">    <span class="k">return</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">content_gen</span><span class="p">())</span></div>
 
 </span></code></pre></div>
     </div></div>
@@ -350,7 +354,7 @@
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=92734c54"></script>
+    <script src="../../_static/documentation_options.js?v=fd825880"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

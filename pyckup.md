@@ -1,4 +1,4 @@
-> built 2026-11-23 01:58 UTC from a5c8cfd (master) · pyckup 0.1.2. Details: build_info.json
+> built 2026-12-08 10:36 UTC from 4a31022 (master) · pyckup 0.1.4. Details: build_info.json
 
 # index.html.md
 
@@ -464,18 +464,16 @@ Utils for pyckyp
 
 # About this build
 
-This documentation was built on **2026-11-23 01:58 UTC** from commit <a href="https://github.com/i2mint/pyckup/commit/a5c8cfd1035bce17826b23f9c403f0e7daaa296b"><code>a5c8cfd</code></a> on branch <code>master</code>, for **pyckup 0.1.2** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-08 10:36 UTC** from commit <a href="https://github.com/i2mint/pyckup/commit/4a31022a13d07d6233e6b49cc1b83515db6b6106"><code>4a31022</code></a> on branch <code>master</code>, for **pyckup 0.1.4** (from <code>pyproject.toml</code>).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.2) is behind the latest release on PyPI (0.1.3): `pip install pyckup` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/pyckup/commit/a5c8cfd1035bce17826b23f9c403f0e7daaa296b"><code>a5c8cfd1035bce17826b23f9c403f0e7daaa296b</code></a> |
+| Commit              | <a href="https://github.com/i2mint/pyckup/commit/4a31022a13d07d6233e6b49cc1b83515db6b6106"><code>4a31022a13d07d6233e6b49cc1b83515db6b6106</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -486,15 +484,15 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/pyckup</code>                                                                 |
-| Run          | <a href="https://github.com/i2mint/pyckup/actions/runs/45097367758">45097367758</a>        |
+| Run          | <a href="https://github.com/i2mint/pyckup/actions/runs/48041157512">48041157512</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>a5c8cfd1035bce17826b23f9c403f0e7daaa296b</code> (in the history of the built commit) |
+| Event commit | <code>4a31022a13d07d6233e6b49cc1b83515db6b6106</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.23  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -513,14 +511,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/pyckup/0.1.3/">0.1.3</a>, newer than the documented version (0.1.2).
+Latest release: <a href="https://pypi.org/project/pyckup/0.1.4/">0.1.4</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/pyckup && cd pyckup
-git checkout a5c8cfd1035bce17826b23f9c403f0e7daaa296b
-pip install "epythet==0.2.23"
+git checkout 4a31022a13d07d6233e6b49cc1b83515db6b6106
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
