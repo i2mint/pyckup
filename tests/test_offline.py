@@ -21,6 +21,13 @@ def test_grab_local_file_and_folder(tmp_path):
     assert "a.bin" in folder and folder["a.bin"] == b"xyz"
 
 
+def test_grab_folder_that_does_not_start_with_a_separator(tmp_path, monkeypatch):
+    (tmp_path / "sub").mkdir()
+    (tmp_path / "sub" / "a.bin").write_bytes(b"xyz")
+    monkeypatch.chdir(tmp_path)
+    assert grab("sub")["a.bin"] == b"xyz"
+
+
 def test_grab_custom_and_unknown_protocol():
     g = partial(grab, protocols={"foo": str.upper})
     assert g("foo://bar") == "FOO://BAR"

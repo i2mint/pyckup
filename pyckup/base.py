@@ -127,7 +127,10 @@ def grab(key, protocols=None):
         protocols = protocols()
     protocols = protocols or dflt_protocols
 
-    if key.startswith("/") or key.startswith("\\"):
+    # A folder need not start with a separator (relative names, Windows drives)
+    if key.startswith(("/", "\\")) or (
+        "://" not in key and "file" in protocols and os.path.isdir(key)
+    ):
         key = "file://" + key
     if "://" in key:
         m = protocol_sep_p.match(key)
