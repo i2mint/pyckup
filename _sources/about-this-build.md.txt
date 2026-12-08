@@ -5,17 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-08 10:47 UTC** from commit <a href="https://github.com/i2mint/pyckup/commit/0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a"><code>0a5f6a6</code></a> on branch <code>master</code>, for **pyckup 0.1.5** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-08 11:54 UTC** from commit <a href="https://github.com/i2mint/pyckup/commit/6ea54d02e2096f059f0f1845508327c3e581bf77"><code>6ea54d0</code></a> on branch <code>master</code>, for **pyckup 0.1.6** (from <code>pyproject.toml</code>).
 
-:::{note}
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+:::{warning}
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install pyckup` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/pyckup/commit/0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a"><code>0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a</code></a> |
+| Commit | <a href="https://github.com/i2mint/pyckup/commit/6ea54d02e2096f059f0f1845508327c3e581bf77"><code>6ea54d02e2096f059f0f1845508327c3e581bf77</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -26,9 +28,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/pyckup</code> |
-| Run | <a href="https://github.com/i2mint/pyckup/actions/runs/48042989826">48042989826</a> |
+| Run | <a href="https://github.com/i2mint/pyckup/actions/runs/48054044238">48054044238</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a</code> (in the history of the built commit) |
+| Event commit | <code>6ea54d02e2096f059f0f1845508327c3e581bf77</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -53,13 +55,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/pyckup/0.1.5/">0.1.5</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/pyckup/0.1.7/">0.1.7</a>, newer than the documented version (0.1.6).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/pyckup && cd pyckup
-git checkout 0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a
+git checkout 6ea54d02e2096f059f0f1845508327c3e581bf77
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

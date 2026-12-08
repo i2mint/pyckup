@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-08T10:47:25Z",
+  "built_at": "2026-12-08T11:54:15Z",
   "package": {
     "name": "pyckup",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "display_name": "pyckup",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a",
-    "short_commit": "0a5f6a6",
+    "commit": "6ea54d02e2096f059f0f1845508327c3e581bf77",
+    "short_commit": "6ea54d0",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/pyckup",
-    "commit_url": "https://github.com/i2mint/pyckup/commit/0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a",
+    "commit_url": "https://github.com/i2mint/pyckup/commit/6ea54d02e2096f059f0f1845508327c3e581bf77",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/pyckup",
-    "sha": "0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a",
+    "sha": "6ea54d02e2096f059f0f1845508327c3e581bf77",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "48042989826",
-    "run_url": "https://github.com/i2mint/pyckup/actions/runs/48042989826",
+    "run_id": "48054044238",
+    "run_url": "https://github.com/i2mint/pyckup/actions/runs/48054044238",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.5",
-    "relation": "same",
+    "latest": "0.1.7",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/pyckup && cd pyckup\ngit checkout 0a5f6a6cbb3d7292bd014947d867ffd83eb26b7a\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/pyckup && cd pyckup\ngit checkout 6ea54d02e2096f059f0f1845508327c3e581bf77\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install pyckup` gives newer code than these docs describe."
+    ]
   }
 }
